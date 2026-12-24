@@ -1,0 +1,25 @@
+*{box-sizing:border-box}body{margin:0;background:#064E3B;color:#fff;font:16px/1.5 'Outfit',system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:20px 16px}h1{font-size:2.3rem;line-height:1.05;margin:12px 0}
+section{margin:28px 0}button,input,select{font:inherit;border-radius:10px;padding:12px;border:1px solid #10B981}
+button{background:#F5C542;color:#064E3B;font-weight:700;cursor:pointer;border:0;margin:3px}button:disabled{opacity:.35}
+input,select{width:100%;margin:4px 0;background:#fff;color:#064E3B}
+#tabuleiro{display:flex;gap:6px;justify-content:center;background:#03281f;padding:28px 8px;border-radius:16px;border:2px solid #10B981}
+#tabuleiro b{flex:1;max-width:44px;height:52px;display:grid;place-items:center;background:#fff;color:#064E3B;border-radius:8px;font-size:1.6rem}
+#tabuleiro b.v{background:#F5C542}.win b{animation:p .5s}@keyframes p{50%{transform:translateY(-10px)}}
+#teclas{display:grid;grid-template-columns:repeat(7,1fr);margin-top:8px}#teclas button{padding:10px 0}
+#msg{position:sticky;bottom:8px;background:#D1FAE5;color:#064E3B;padding:8px;border-radius:8px}#msg:empty{display:none}
+code,textarea{word-break:break-all;width:100%}img{max-width:220px;display:block;margin:auto}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* brilhos */
+body{background:radial-gradient(circle at 50% 0,#0b7a5b,#064E3B 45%,#022c22);min-height:100vh}
+nav{display:flex;justify-content:space-around;background:#022c22;padding:10px;border-radius:99px;box-shadow:0 0 18px #10B98166}nav a{text-decoration:none}
+h1{text-align:center;text-shadow:0 0 18px #F5C54299}
+#tabuleiro{border:2px solid #F5C542;box-shadow:0 0 24px #F5C54266,inset 0 0 30px #10B98155;padding:40px 8px;background-image:radial-gradient(#10B98140 2px,transparent 3px);background-size:22px 22px}
+#tabuleiro b{box-shadow:0 0 14px #ffffff88}#tabuleiro b.v{box-shadow:0 0 24px #F5C542;animation:luz 1.4s infinite alternate}
+@keyframes luz{to{box-shadow:0 0 6px #F5C542}}
+button{box-shadow:0 0 16px #F5C54277}button:active{transform:scale(.96)}button:not(#teclas button){width:100%;margin:6px 0}
+#teclas{grid-template-columns:repeat(3,1fr);gap:10px}#teclas button{font-size:2rem;padding:18px 0;margin:0}
+#res,#seq{text-align:center}
+.festa{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;font-size:3rem;font-weight:800;color:#F5C542;text-shadow:0 0 30px #F5C542;animation:some 1.6s forwards}
+@keyframes some{0%{transform:scale(.3)}30%{transform:scale(1.1)}80%{opacity:1}100%{opacity:0}}

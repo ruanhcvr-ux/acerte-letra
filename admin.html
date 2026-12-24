@@ -1,0 +1,8 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><title>Painel QualaLetra</title><main><h1>Painel</h1>
+<section id="login"><input id="email" type="email" placeholder="e-mail do admin"><button onclick="run(entrar)()">Receber link</button><button onclick="ver({})">Abrir painel</button></section>
+<section><h2>Nova palavra</h2><input id="pal" placeholder="Palavra sem acentos"><input id="dic" placeholder="Dica"><input id="pk" placeholder="Pacote (vazio = grátis)"><button onclick="ver({acao:'palavra',palavra:pal.value,dica:dic.value,pack:pk.value})">Salvar</button></section>
+<section id="dados"></section><p id="msg"></p></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="app.js"></script>
+<script>
+const ver=run(async b=>{const d=await api('admin',b);const el=$('dados');el.innerText=`Usuários: ${d.usuarios}\nPartidas: ${d.partidas}\nAssinaturas e pacotes: ${d.assinaturas}\nFaturamento aprovado: R$ ${d.faturamento.toFixed(2)}\n`;
+for(const p of d.pagamentos){const x=document.createElement('p');x.textContent=p.criado.slice(0,10)+' '+p.product_id+' R$ '+p.valor+' '+p.status+' ';if(p.status==='approved'){const k=document.createElement('button');k.textContent='Reembolsar';k.onclick=()=>ver({acao:'reembolso',id:p.id});x.append(k)}el.append(x)}});
+</script>
