@@ -1,0 +1,11 @@
+@import url("https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Figtree:wght@400;700&display=swap");
+@import "tailwindcss";
+body{background:#000;color:#f6efdc;font-family:Figtree,sans-serif}
+h1,h2,.peca{font-family:"Alfa Slab One",serif}
+button{min-height:52px;cursor:pointer;border-radius:10px;font-weight:700;padding:0 20px}
+button:disabled{opacity:.5}
+.ouro{background:#e2b443;color:#000;box-shadow:0 4px 0 #8a6a1c}.ouro:active{transform:translateY(3px);box-shadow:none}
+.linha{border:1px solid #e2b443}
+input{width:100%;padding:14px;border:1px solid #6b5522;border-radius:10px;background:#000}
+.peca{display:grid;place-items:center;flex:1;max-width:64px;aspect-ratio:4/5;background:#e2b443;color:#000;border-radius:8px;font-size:clamp(1rem,6vw,2.2rem)}
+.vazia{background:#c4202f;color:#fff}
